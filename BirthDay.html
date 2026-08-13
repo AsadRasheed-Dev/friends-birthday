@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Wish for My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="particles-js"></div>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    <div class="petals" id="petalsContainer"></div>
+    
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress" id="progressBar"></div>
+        </div>
+
+        <!-- Step 1: Greeting -->
+        <div class="step active" id="step1">
+            <h1>Happy Birthday, Dear!</h1>
+            <p>Here's a little something to make your special day even better.</p>
+            <p>Are you ready to make it special?</p>
+            <img src="https://png.pngtree.com/png-vector/20250422/ourmid/pngtree-cute-girl-holding-birthday-cake-smiling-cheerfully-png-image_16067658.png" style="height: 200px;width: 200px;" alt="">
+            <button class="btn" onclick="goToStep(2)">Open Your Gift</button>
+        </div>
+
+        <!-- Step 2: Name Input -->
+        <div class="step" id="step2">
+            <h2>Let's Make This Personal</h2>
+            <p>Enter your name to continue!</p>
+            <input type="text" class="name-input" id="nameInput" placeholder="Enter your name">
+            <button class="btn" onclick="saveName()">Continue</button>
+        </div>
+
+        <!-- Step 3: Cake Image -->
+        <div class="step" id="step3">
+            <h2>For You, <span id="displayName">My Love</span></h2>
+            <p>Tap on the cake to feel the sweetness of this moment! 🎂</p>
+            
+            <div class="cake-image-container" id="cakeImage" onclick="createCakeMagic()">
+                <img src="images.jpg" alt="Birthday Cake">
+                <div class="cake-glow"></div>
+            </div>
+            
+            <p class="cake-click-text">👆 Tap the cake!</p>
+            
+            <div id="cakeMessage" class="cake-message-box">
+                <h3>🎂 Sweetest Wish!</h3>
+                <p>Just like this cake, you make life sweeter, brighter, and more beautiful every single day. 🧁✨</p>
+            </div>
+            
+            <button class="btn" onclick="goToStep(4)">Continue to Your Message</button>
+        </div>
+
+        <!-- Step 4: Birthday Message -->
+        <div class="step" id="step4">
+            <h2>My Special Message For You</h2>
+            <div class="photo-frame">
+                <img src="https://medias.artmajeur.com/standard/17262319_a-cutel-european-girl-full-bodycartoon-style-illustration-drawn-with-posca-markers-pretty-face-586679414-1.jpg?v=1738402496" alt="Beautiful You">
+            </div>
+            <div id="typedMessage" class="message-box">
+                <p class="typing-effect" id="typingText"></p>
+            </div>
+            <button class="btn" onclick="goToStep(5)">See Your Surprise</button>
+        </div>
+
+        <!-- Step 5: Floating Balloon Wishes -->
+        <div class="step" id="step5">
+            <h2>Wishes Floating Your Way</h2>
+            <p>Beautiful wishes drifting just for you...</p>
+            
+            <div class="balloon-container">
+                <div class="balloon-wrapper" style="animation-delay: 0s;">
+                    <div class="balloon" style="background: linear-gradient(135deg, #ff4081, #f06292);">
+                        <div class="balloon-shine"></div>
+                    </div>
+                    <div class="balloon-string"></div>
+                    <div class="wish-tag">May your smile never fade 😊</div>
+                </div>
+                
+                <div class="balloon-wrapper" style="animation-delay: 0.6s;">
+                    <div class="balloon" style="background: linear-gradient(135deg, #9b59b6, #e91e63);">
+                        <div class="balloon-shine"></div>
+                    </div>
+                    <div class="balloon-string"></div>
+                    <div class="wish-tag">Dreams come true this year ✨</div>
+                </div>
+                
+                <div class="balloon-wrapper" style="animation-delay: 1.2s;">
+                    <div class="balloon" style="background: linear-gradient(135deg, #ff6b6b, #feca57);">
+                        <div class="balloon-shine"></div>
+                    </div>
+                    <div class="balloon-string"></div>
+                    <div class="wish-tag">Health & happiness always 💪</div>
+                </div>
+                
+                <div class="balloon-wrapper" style="animation-delay: 1.8s;">
+                    <div class="balloon" style="background: linear-gradient(135deg, #e91e63, #f48fb1);">
+                        <div class="balloon-shine"></div>
+                    </div>
+                    <div class="balloon-string"></div>
+                    <div class="wish-tag">Surrounded by love always 💖</div>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="goToStep(6)">Your Final Surprise</button>
+        </div>
+
+        <!-- Step 6: Final Wish -->
+        <div class="step" id="step6">
+            <h1>🎉 Happy Birthday, <span id="finalName">My Love 💖</span>! 🎂</h1>
+        
+            <p>✨ May ALLAH bless you with endless happiness, peace, success and may your life always be filled with beautiful moments and May ALLAH protect you from every difficulty.✨</p>
+            <p>🤲 May your every dream turn into reality and your every step lead you toward something better. 🤲</p>
+        
+            <p>⏳ May this new year of your life bring you new opportunities, wonderful memories and many reasons to smile! 🎉</p>
+        
+            <p>💌 Stay happy, blessed and always keep being the amazing person you are. 💫</p>
+        
+            <div class="signature">Yours truly, </div>
+        </div>
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
